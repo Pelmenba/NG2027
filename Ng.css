@@ -1,0 +1,251 @@
+@import url('https://googleapis.com');
+
+/* Базовый сброс отступов и размеров */
+*{box-sizing: border-box; margin: 0; padding: 0;}
+
+/* Скрытие технических чекбоксов управления */
+.hidden-check{display: none;}
+
+/* Основная тема открытки (зимняя ночь) */
+.page{--bg-gradient: radial-gradient(circle at top, #1b3b6f 0%, #09152b 60%, #040914 100%);
+--accent: #ffd166; --glow: #ff9f1c; --card-bg: rgba(255, 255, 255, 0.1); font-family: 'Nunito', sans-serif;
+min-height: 100vh; color: #ffffff; background: var(--bg-gradient); display: flex; flex-direction: column;
+align-items: center; padding: 25px 15px 50px; position: relative; overflow-x: hidden; transition: background 0.5s ease;}
+
+/* Вторая тема открытки (праздничный рубин, включается по кнопке) */
+#theme-switch:checked ~ .page{--bg-gradient: radial-gradient(circle at top, #7a1026 0%, #360510 60%, #170206 100%); 
+--accent: #72efdd; --glow: #4ea8de;}
+
+/* Фоновая гифка первой темы (2 фрагмента конфетти со стыком по центру за контентом) */
+.bg-gif{position: fixed; inset: 0; background-image: radial-gradient(circle at center, rgba(9, 21, 43, 0.88) 0%, rgba(9, 21, 43, 0.35) 55%, transparent 100%), url('konfetti.gif'); 
+background-repeat: no-repeat, repeat-x; background-position: center, top center; background-size: 100% 100%, 50vw 100vh; 
+opacity: 0.7; pointer-events: none; z-index: 0; transition: all 0.5s ease;}
+
+/* Фоновая гифка второй темы (цельная гирлянда на весь экран без швов) */
+#theme-switch:checked ~ .page .bg-gif{background-image: linear-gradient(rgba(85, 6, 20, 0.25), rgba(35, 2, 10, 0.45)), url('gira.gif'); 
+background-repeat: no-repeat; background-position: center; background-size: 100% 100%; opacity: 1; filter: none; 
+transform: none; mix-blend-mode: normal;}
+
+/* Слой падающего снега поверх фона */
+.snow-layer{position: fixed; inset: 0; pointer-events: none; background-image: radial-gradient(3px 3px at 20% 30%, #fff 50%, transparent 100%), radial-gradient(4px 4px at 70% 10%, #fff 50%, transparent 100%), radial-gradient(2px 2px at 40% 70%, #fff 50%, transparent 100%), radial-gradient(3px 3px at 85% 60%, #fff 50%, transparent 100%), radial-gradient(4px 4px at 10% 80%, #fff 50%, transparent 100%); 
+background-size: 350px 350px; animation: snowfall 12s linear infinite; opacity: 0.75; z-index: 1;}
+
+/* Анимация диагонального падения снежинок */
+@keyframes snowfall{from{background-position: 0 0;} to {background-position: 100px 700px;}}
+
+/* Главный центральный контейнер страницы */
+.container{position: relative; z-index: 2; max-width: 860px; width: 100%; text-align: center;}
+
+/* Верхняя интерактивная гирлянда из лампочек */
+.garland{display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 25px;}
+
+/* Выключенная лампочка гирлянды */
+.bulb-label{width: 24px; height: 24px; border-radius: 50%; background: #3a3a3a; 
+border: 2px solid rgba(255, 255, 255, 0.35); cursor: pointer; display: inline-block; transition: 0.3s;}
+
+/* Увеличение лампочки при наведении курсора */
+.bulb-label:hover{transform: scale(1.2);}
+
+/* Свечение включённых лампочек четырёх цветов */
+.bulb-check:checked + .bulb-label.red{background: #ff4d6d; box-shadow: 0 0 16px #ff4d6d, 0 0 32px #ff4d6d;}
+.bulb-check:checked + .bulb-label.gold{background: #ffd166; box-shadow: 0 0 16px #ffd166, 0 0 32px #ffd166;}
+.bulb-check:checked + .bulb-label.green{background: #06d6a0; box-shadow: 0 0 16px #06d6a0, 0 0 32px #06d6a0;}
+.bulb-check:checked + .bulb-label.blue{background: #4cc9f0; box-shadow: 0 0 16px #4cc9f0, 0 0 32px #4cc9f0;}
+
+/* Главный заголовок страницы */
+h1{font-family: 'Marck Script', cursive; font-size: clamp(2.6rem, 5.5vw, 4.2rem); 
+font-weight: 400; letter-spacing: 1px; margin-bottom: 10px; text-shadow: 0 0 22px var(--glow);}
+
+/* Подзаголовок под главным заголовком */
+.subtitle{opacity: 0.9; margin-bottom: 28px; font-size: 1rem;}
+
+/* Общий контейнер таймера (карточка дней слева + светофоры справа) */
+.timer-traffic-grid{display: flex; justify-content: center; align-items: stretch; 
+gap: 24px; flex-wrap: wrap; margin-bottom: 32px;}
+
+/* Отдельная карточка для счётчика дней */
+.days-card{background: var(--card-bg); backdrop-filter: blur(10px); border: 2px solid var(--accent); 
+border-radius: 28px; padding: 24px 32px; min-width: 150px; display: flex; flex-direction: column; align-items: center; 
+justify-content: center; gap: 10px; box-shadow: 0 0 22px rgba(255, 209, 102, 0.25), inset 0 0 12px rgba(255, 209, 102, 0.15);}
+
+/* Крупные цифры количества дней */
+.days-num{font-size: 3.4rem; font-weight: 900; color: var(--accent); text-shadow: 0 0 16px var(--glow); line-height: 1;}
+
+/* Подпись «Дней» под цифрами */
+.days-text{font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;}
+
+/* Общий чёрный корпус для трёх светофоров (часы, минуты, секунды) */
+.traffic-group-box{display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; background: #0b0d13; 
+border: 2px solid var(--accent); border-radius: 36px; padding: 18px 24px; box-shadow: 0 0 25px rgba(0, 0, 0, 0.65);}
+
+/* Один вертикальный столбец светофора с равным отступом 14px */
+.traffic-col{display: flex; flex-direction: column; align-items: center; gap: 14px;}
+
+/* Серый круг светофора с одной цифрой времени */
+.traffic-circle{width: 68px; height: 68px; border-radius: 50%; background: #3a3f4b; border: 2px solid var(--accent); 
+display: flex; align-items: center; justify-content: center; font-size: 2.1rem; font-weight: 900; color: var(--accent); 
+text-shadow: 0 0 14px var(--glow); box-shadow: 0 0 14px var(--glow), inset 0 0 8px rgba(0, 0, 0, 0.45); 
+transition: border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;}
+
+/* Серый овал внизу светофора с названием единицы времени */
+.traffic-oval{width: 96px; height: 36px; border-radius: 50px; background: #3a3f4b; border: 2px solid var(--accent); 
+display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; 
+text-transform: uppercase; letter-spacing: 0.8px; color: #ffffff; box-shadow: 0 0 10px var(--glow); 
+transition: border-color 0.4s ease, box-shadow 0.4s ease;}
+/* Кнопка переключения темы открытки */
+.theme-btn{display: inline-block; background: var(--accent); color: #111; font-weight: 700; padding: 13px 26px; 
+border-radius: 30px; cursor: pointer; margin-bottom: 32px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4); 
+transition: transform 0.25s; user-select: none;}
+
+/* Увеличение кнопки темы при наведении */
+.theme-btn:hover{transform: scale(1.06);}
+
+/* Базовый стиль стеклянной полупрозрачной панели */
+.panel{background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.22); 
+border-radius: 20px; padding: 22px;}
+
+/* Рукописный заголовок внутри панелей */
+.panel h2{font-family: 'Marck Script', cursive; color: var(--accent); 
+font-size: 2rem; font-weight: 400; margin-bottom: 18px;}
+
+/* Крупный центральный блок для 9 подарков */
+.gifts-panel-large{width: 100%; max-width: 860px; margin: 0 auto 28px; padding: 28px 24px;}
+
+/* Сетка 3x3 для расположения подарков */
+.gifts-grid-9{display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;}
+
+/* Адаптив сетки подарков на планшетах (2 колонки) */
+@media (max-width: 720px){.gifts-grid-9{grid-template-columns: repeat(2, 1fr);}}
+
+/* Адаптив сетки подарков на телефонах (1 колонка) */
+@media (max-width: 480px){.gifts-grid-9{grid-template-columns: 1fr;}}
+
+/* Ячейка одного подарка фиксированной минимальной высоты */
+.gift-slot{min-height: 175px; display: flex; align-items: center; justify-content: center;}
+
+/* Иконка закрытого подарка */
+.gift-trigger{font-size: 4.5rem; cursor: pointer; display: inline-block; user-select: none; transition: filter 0.2s;}
+
+/* Сильная тряска подарка при наведении курсора */
+.gift-trigger:hover{animation: franticShake 0.28s infinite ease-in-out; filter: drop-shadow(0 0 18px var(--accent));}
+
+/* Анимация тряски и подпрыгивания подарка */
+@keyframes franticShake{0%{transform: translate(0, 0) rotate(0deg) scale(1.15);} 
+15% {transform: translate(-5px, -3px) rotate(-14deg) scale(1.2);} 
+30% {transform: translate(5px, 2px) rotate(14deg) scale(1.2);} 
+45% {transform: translate(-6px, 2px) rotate(-12deg) scale(1.22);} 
+60% {transform: translate(6px, -3px) rotate(12deg) scale(1.22);} 
+75% {transform: translate(-4px, -2px) rotate(-10deg) scale(1.18);} 
+90% {transform: translate(4px, 3px) rotate(10deg) scale(1.18);} 
+100% {transform: translate(0, 0) rotate(0deg) scale(1.15);}}
+
+/* Скрытие иконки подарка после клика */
+.gift-check:checked + .gift-trigger{display: none;}
+
+/* Карточка с текстом пожелания на месте открытого подарка */
+.gift-card{display: none; width: 100%; height: 100%; background: rgba(12, 16, 28, 0.85); border-radius: 16px; 
+padding: 16px 14px; font-size: 0.86rem; line-height: 1.45; color: #ffffff; text-align: center; align-items: center; 
+justify-content: center; cursor: pointer; user-select: none; animation: popReveal 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);}
+
+/* Отображение карточки пожелания при отмеченном чекбоксе */
+.gift-check:checked ~ .gift-card{display: flex;}
+
+/* Анимация плавного появления карточки из центра */
+@keyframes popReveal{from{opacity: 0; transform: scale(0.75);} to{opacity: 1; transform: scale(1);}}
+
+/* Девять цветных рамок для открытых подарков */
+.border-gold{border: 2px solid #ffd166; box-shadow: 0 0 16px rgba(255, 209, 102, 0.45);}
+.border-ruby{border: 2px solid #ff4d6d; box-shadow: 0 0 16px rgba(255, 77, 109, 0.45);}
+.border-emerald{border: 2px solid #06d6a0; box-shadow: 0 0 16px rgba(6, 214, 160, 0.45);}
+.border-cyan{border: 2px solid #4cc9f0; box-shadow: 0 0 16px rgba(76, 201, 240, 0.45);}
+.border-violet{border: 2px solid #b5179e; box-shadow: 0 0 16px rgba(181, 23, 158, 0.45);}
+.border-orange{border: 2px solid #fb8500; box-shadow: 0 0 16px rgba(251, 133, 0, 0.45);}
+.border-pink{border: 2px solid #ff70a6; box-shadow: 0 0 16px rgba(255, 112, 166, 0.45);}
+.border-lime{border: 2px solid #aacc00; box-shadow: 0 0 16px rgba(170, 204, 0, 0.45);}
+.border-rainbow{border: 2px solid #ffd166; background: linear-gradient(rgba(15, 20, 35, 0.9), rgba(15, 20, 35, 0.9)) padding-box, linear-gradient(135deg, #ff4d6d, #ffd166, #06d6a0, #4cc9f0, #b5179e) border-box; 
+border-color: transparent; box-shadow: 0 0 20px rgba(255, 209, 102, 0.55);}
+/* Панель игровой арены */
+.game-panel{width: 100%; max-width: 860px; margin: 0 auto;}
+
+/* Подсказка над игровой картой */
+.game-hint{font-size: 0.95rem; opacity: 0.85; margin-bottom: 14px;}
+
+/* Игровое поле с фоном зимнего леса и прицелом */
+.snow-map{position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; border: 2px solid var(--accent); 
+background: url('арена.png') center/100% 100% no-repeat; overflow: hidden; cursor: crosshair; box-shadow: 0 0 25px rgba(0, 0, 0, 0.6); 
+user-select: none;}
+
+/* Изображение зверя на арене */
+.arena-animal{position: absolute; transform: translate(-50%, -50%) scale(1); cursor: crosshair; 
+transition: transform 0.18s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.25s ease; 
+filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55)); z-index: 3;}
+
+/* Подсветка зверя при наведении прицела */
+.arena-animal:hover{filter: drop-shadow(0 0 12px #ffd166);}
+
+/* Скрытие зверя после попадания на время перезарядки */
+.arena-animal.hidden{opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(0.2);}
+
+/* Анимация ползающей вверх-вниз белки по центральной ели */
+.squirrel-climb{animation: squirrelMove 4s infinite alternate ease-in-out;}
+
+/* Траектория движения белки по вертикали */
+@keyframes squirrelMove{from{margin-top: 18px;} to{margin-top: -28px;}}
+
+/* Всплывающая цифра очков при попадании в зверя */
+.floating-pts{position: absolute; transform: translate(-50%, -50%); font-family: 'Marck Script', cursive; 
+font-size: 1.9rem; font-weight: 700; color: #ffd166; text-shadow: 0 2px 8px #000, 0 0 12px #ff9f1c; 
+pointer-events: none; z-index: 15; animation: ptsRise 1s ease-out forwards;}
+
+/* Анимация всплытия и растворения очков вверх */
+@keyframes ptsRise{0%{opacity: 1; transform: translate(-50%, -50%) scale(0.8);} 
+50% {opacity: 1; transform: translate(-50%, -95%) scale(1.25);} 
+100% {opacity: 0; transform: translate(-50%, -130%) scale(1);}}
+
+/* Подарок, появляющийся раз в минуту снизу по центру карты */
+.arena-gift{position: absolute; left: 50%; top: 86%; transform: translate(-50%, -50%); font-size: 3.3rem; cursor: pointer; 
+z-index: 8; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7)); animation: giftBounce 0.45s infinite alternate ease-in-out;}
+
+/* Анимация покачивания подарка на карте */
+@keyframes giftBounce{from{transform: translate(-50%, -50%) rotate(-10deg) scale(1.05);} 
+to {transform: translate(-50%, -58%) rotate(10deg) scale(1.18);}}
+
+/* Компактная рамка пожелания внизу карты (не перекрывает зверей) */
+.arena-wish-modal{position: absolute; left: 50%; bottom: 2%; top: auto; transform: translateX(-50%) scale(1); 
+width: 28%; min-width: 185px; max-width: 225px; background: rgba(10, 14, 26, 0.92); border-radius: 12px; padding: 7px 10px; 
+font-family: 'Marck Script', cursive; font-size: 0.82rem; line-height: 1.12; color: #ffffff; text-align: center; 
+cursor: pointer; z-index: 20; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85); animation: wishPop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;}
+
+/* Анимация появления рамки строго по центру без сдвига вбок */
+@keyframes wishPop{from{opacity: 0; transform: translateX(-50%) scale(0.75);} 
+to {opacity: 1; transform: translateX(-50%) scale(1);}}
+
+/* Подсказка о закрытии внутри рамки пожелания */
+.arena-wish-hint{display: block; margin-top: 3px; font-family: 'Nunito', sans-serif; 
+font-size: 0.58rem; opacity: 0.65;}
+
+/* Затемнённый финальный экран победы с Волком */
+.victory-screen{display: none; position: absolute; inset: 0; background: rgba(8, 12, 22, 0.88); 
+z-index: 30; align-items: center; justify-content: center; padding: 20px; animation: popReveal 0.5s ease;}
+
+/* Включение финального экрана после выбивания всех зверей */
+.victory-screen.active{display: flex;}
+
+/* Картинка Волка на экране победы */
+.victory-screen img{max-width: 85%; max-height: 85%; border-radius: 16px; transition: transform 0.25s;}
+
+/* Лёгкое увеличение Волка при наведении курсора */
+.victory-screen:hover img{transform: scale(1.04);}
+/* Нижняя панель со счётом и статусом музыки под картой */
+.game-footer{display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; 
+gap: 12px; margin-top: 16px; padding: 14px 22px; background: rgba(0, 0, 0, 0.45); border-radius: 16px; 
+border: 1px solid rgba(255, 255, 255, 0.15);}
+
+/* Надпись «Набрано очков» */
+.score-board{font-size: 1.4rem; font-weight: 900; color: var(--accent);}
+
+/* Светящееся число набранных очков */
+#game-score-num{color: #ffffff; text-shadow: 0 0 12px var(--glow);}
+
+/* Статус текущего трека справа под картой */
+.music-status{font-size: 0.9rem; opacity: 0.85;}

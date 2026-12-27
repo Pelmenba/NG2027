@@ -1,0 +1,199 @@
+<html>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>С новым годом!</title>
+        <link rel="stylesheet" href="Ng.css">
+    </head>
+<body>
+
+  <!-- Скрытый чекбокс для смены темы всего сайта -->
+  <input type="checkbox" id="theme-switch" class="hidden-check">
+
+  <div class="page">
+    <div class="bg-gif"></div>
+    <div class="snow-layer"></div>
+
+    <div class="container">
+      <!-- ИНТЕРАКТИВ 1: Зажигающаяся гирлянда -->
+      <div class="garland" title="Нажимай на огоньки!">
+        <input type="checkbox" id="b1" class="hidden-check bulb-check" checked>
+        <label for="b1" class="bulb-label red"></label>
+
+        <input type="checkbox" id="b2" class="hidden-check bulb-check" checked>
+        <label for="b2" class="bulb-label gold"></label>
+
+        <input type="checkbox" id="b3" class="hidden-check bulb-check" checked>
+        <label for="b3" class="bulb-label green"></label>
+
+        <input type="checkbox" id="b4" class="hidden-check bulb-check" checked>
+        <label for="b4" class="bulb-label blue"></label>
+
+        <input type="checkbox" id="b5" class="hidden-check bulb-check" checked>
+        <label for="b5" class="bulb-label red"></label>
+
+        <input type="checkbox" id="b6" class="hidden-check bulb-check" checked>
+        <label for="b6" class="bulb-label gold"></label>
+
+        <input type="checkbox" id="b7" class="hidden-check bulb-check" checked>
+        <label for="b7" class="bulb-label green"></label>
+
+        <input type="checkbox" id="b8" class="hidden-check bulb-check" checked>
+        <label for="b8" class="bulb-label blue"></label>
+      </div>
+
+      <h1>С Наступающим Новым Годом!</h1>
+      <p class="subtitle">Нажимай на лампочки гирлянды, открывай подарки и меняй атмосферу праздника!</p>
+
+      <!-- ОБЯЗАТЕЛЬНЫЙ БЛОК: Светящийся таймер -->
+      <!-- Таймер в виде 4 вертикальных светофоров -->
+      <div class="timer-traffic-grid">
+        <!-- Слева: карточка ДНЕЙ как в исходном варианте -->
+        <div class="days-card">
+          <span class="days-num"><span id="d1">0</span><span id="d2">0</span></span>
+          <span class="days-text">Дней</span>
+        </div>
+
+        <!-- Справа: общая чёрная рамка для 3 светофоров -->
+        <div class="traffic-group-box">
+          <!-- ЧАСЫ -->
+          <div class="traffic-col">
+            <div class="traffic-circle" id="h1">0</div>
+            <div class="traffic-circle" id="h2">0</div>
+            <div class="traffic-oval">Часов</div>
+          </div>
+
+          <!-- МИНУТЫ -->
+          <div class="traffic-col">
+            <div class="traffic-circle" id="m1">0</div>
+            <div class="traffic-circle" id="m2">0</div>
+            <div class="traffic-oval">Минут</div>
+          </div>
+
+          <!-- СЕКУНДЫ -->
+          <div class="traffic-col">
+            <div class="traffic-circle" id="s1">0</div>
+            <div class="traffic-circle" id="s2">0</div>
+            <div class="traffic-oval">Секунд</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ИНТЕРАКТИВ 2: Кнопка смены оформления сайта -->
+      <label for="theme-switch" class="theme-btn">🎨 КЛАЦНИ! 🎨</label>
+
+      <!-- Крупное центральное окно с 9 подарками -->
+      <div class="panel gifts-panel-large">
+        <h2>🎁 Нажми на любой подарок</h2>
+        <div class="gifts-grid-9">
+          <!-- Подарок 1 -->
+          <div class="gift-slot">
+            <input type="checkbox" id="g1" class="hidden-check gift-check">
+            <label for="g1" class="gift-trigger">🎁</label>
+            <label for="g1" class="gift-card border-gold">
+              🎨 Желаю, чтобы твой внутренний критик ушёл в бессрочный отпуск без права переписки, а внутренний ребёнок получил ключи от всей квартиры и разрешение рисовать на обоях.
+            </label>
+          </div>
+
+          <!-- Подарок 2 -->
+          <div class="gift-slot">
+            <input type="checkbox" id="g2" class="hidden-check gift-check">
+            <label for="g2" class="gift-trigger">🎁</label>
+            <label for="g2" class="gift-card border-ruby">
+              🍦 Пусть в самый скучный день года к тебе из ниоткуда приедет грузовик с твоим любимым мороженым, бесплатным Wi-Fi и водителем, который молчит и не спрашивает, как дела.
+            </label>
+          </div>
+
+          <!-- Подарок 3 -->
+          <div class="gift-slot">
+            <input type="checkbox" id="g3" class="hidden-check gift-check">
+            <label for="g3" class="gift-trigger">🎁</label>
+            <label for="g3" class="gift-card border-emerald">
+              ⛄ Пусть все твои промахи будут как снежинки: красивые, мимолётные и не склеиваются в сугроб проблем. А если и склеятся — получится снеговик, который улыбается и умеет держать твою чашку.
+            </label>
+          </div>
+
+          <!-- Подарок 4 -->
+          <div class="gift-slot">
+            <input type="checkbox" id="g4" class="hidden-check gift-check">
+            <label for="g4" class="gift-trigger">🎁</label>
+            <label for="g4" class="gift-card border-cyan">
+              🔋 Желаю, чтобы дедлайны всегда приходили чуть позже вдохновения, а батарейка твоих планов никогда не садилась на трёх процентах.
+            </label>
+          </div>
+
+          <!-- Подарок 5 -->
+          <div class="gift-slot">
+            <input type="checkbox" id="g5" class="hidden-check gift-check">
+            <label for="g5" class="gift-trigger">🎁</label>
+            <label for="g5" class="gift-card border-violet">
+              🍩 Пусть в новом году у тебя наконец появится та самая полка, куда складывается всё важное, и на ней всегда останется место для чего-то вкусного и немного абсурдного.
+            </label>
+          </div>
+
+          <!-- Подарок 6 -->
+          <div class="gift-slot">
+            <input type="checkbox" id="g6" class="hidden-check gift-check">
+            <label for="g6" class="gift-trigger">🎁</label>
+            <label for="g6" class="gift-card border-orange">
+              🍕 Желаю, чтобы люди, которые тебя бесят, внезапно увлеклись тишиной и уехали медитировать в горы, а хорошие находили тебя чаще, чем реклама пиццы.
+            </label>
+          </div>
+
+          <!-- Подарок 7 -->
+          <div class="gift-slot">
+            <input type="checkbox" id="g7" class="hidden-check gift-check">
+            <label for="g7" class="gift-trigger">🎁</label>
+            <label for="g7" class="gift-card border-pink">
+              🎬 Пусть твой личный сценарий года будет похож на хороший сериал: с неожиданными поворотами, странными гостями и вкусными паузами, но без убийства любимых героев.
+            </label>
+          </div>
+
+          <!-- Подарок 8 -->
+          <div class="gift-slot">
+            <input type="checkbox" id="g8" class="hidden-check gift-check">
+            <label for="g8" class="gift-trigger">🎁</label>
+            <label for="g8" class="gift-card border-lime">
+              🧦 Желаю, чтобы у тебя всегда был один запасной тёплый носок, один неожиданный комплимент и одна абсолютно бессмысленная причина смеяться до слёз.
+            </label>
+          </div>
+
+          <!-- Подарок 9 -->
+           <div class="gift-slot">
+            <input type="checkbox" id="g9" class="hidden-check gift-check">
+            <label for="g9" class="gift-trigger">🎁</label>
+            <label for="g9" class="gift-card border-rainbow">
+              🍰 Пусть в новом году тебе официально разрешат праздновать даже то, что ты встал с кровати, дожил до вечера и не отправил грубое сообщение. Каждая такая победа — законный повод для торта.
+            </label>
+          </div>
+        </div>
+      </div>
+        <!-- ИНТЕРАКТИВ 4: Полноценная игра «Снежный лес» -->
+      <div class="panel game-panel">
+        <h2>🎯 Снежный лес: поймай всех зверей!</h2>
+        <p class="game-hint">Нажми на карту, чтобы начать охоту на зверей!</p>
+
+        <!-- Игровая арена (арена.png) -->
+        <div class="snow-map" id="game-arena">
+          <!-- Сюда game.js сам расставит зверей и подарки по координатам -->
+
+          <!-- Финальный экран с Волком при прохождении всей игры -->
+          <a href="https://example.com" target="_blank" class="victory-screen" id="victory-screen" title="Нажми, чтобы перейти на сайт">
+            <img src="Жил был пёс.png" alt="Ну ты это, прошёл если что">
+          </a>
+        </div>
+
+        <!-- Счётчик строго под картой (без кнопки сброса) -->
+        <div class="game-footer">
+          <div class="score-board">
+            Набрано очков: <span id="game-score-num">0</span>
+          </div>
+          <div class="music-status" id="music-status">🔇 Нажми на лес для музыки</div>
+        </div>
+      </div>
+    <script src="timer.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
